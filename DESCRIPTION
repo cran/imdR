@@ -1,6 +1,6 @@
 Package: imdR
 Title: Download, Process and Visualize IMD Gridded Meteorological Data
-Version: 0.1.1
+Version: 0.4.0
 Authors@R: c(
     person("Subhradip", "Bhattacharjee",
            email = "subhradip25@gmail.com",
@@ -31,14 +31,15 @@ Depends: R (>= 4.1.0)
 Imports: ggplot2, httr2, Kendall, ncdf4, rlang, sf, terra, tidyterra,
         zoo
 LazyData: true
-Suggests: knitr, rmarkdown
+Suggests: future, future.apply, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-06-18 08:44:32 UTC; subhradip
+Packaged: 2026-07-17 16:11:42 UTC; subhradip
 Author: Subhradip Bhattacharjee [aut, cre],
   Amitava Panja [aut],
   Ankita Chakraborty [aut],
   Basavareddy [aut]
 Maintainer: Subhradip Bhattacharjee <subhradip25@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-06-23 13:50:02 UTC
+Date/Publication: 2026-07-17 17:10:02 UTC

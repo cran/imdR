@@ -44,6 +44,22 @@ knitr::opts_chunk$set(
 # # Read previously downloaded files without re-downloading
 # rain2020 <- open_data("rain", 2020, 2020, file_dir)
 
+## ----realtime-----------------------------------------------------------------
+# # Yesterday's rainfall across India
+# y <- Sys.Date() - 1
+# r_today <- get_realtime("rain", as.character(y), file_dir = file_dir)
+# 
+# # A date range — e.g. this month to date
+# first <- format(Sys.Date(), "%Y-%m-01")
+# r_month <- get_realtime("rain", first, as.character(Sys.Date() - 1),
+#                         file_dir = file_dir)
+# 
+# # Daily rainfall time series at a location (e.g. Agartala, Tripura)
+# agartala <- get_realtime("rain", "2026-03-01", "2026-06-23",
+#                          file_dir = file_dir)
+# df <- to_csv(agartala, lat = 23.83, lon = 91.28)
+# head(df)
+
 ## ----maps---------------------------------------------------------------------
 # # Full India map
 # plot_imd(rain2020, "2020-06-28", "rain")
@@ -68,19 +84,43 @@ knitr::opts_chunk$set(
 #                       variable = "rain",
 #                       start_yr = 2020, end_yr = 2020,
 #                       file_dir = file_dir)
-# 
 # head(goa_rain)
 # 
 # # Extract all three variables at once (rain + tmax + tmin + DTR)
 # goa_all <- get_point_all(lat = 15.5, lon = 73.8,
 #                          start_yr = 2020, end_yr = 2020,
 #                          file_dir  = file_dir)
-# 
 # head(goa_all)
 # 
 # # Plot the daily time series
 # plot_timeseries(goa_rain, variable = "rain",
 #                 title = "Goa Daily Rainfall 2020")
+
+## ----district-series----------------------------------------------------------
+# # District rainfall — multi-year daily series, saved as CSV
+# karnal <- get_district_series("rain", "Karnal",
+#                               start = 2018, end = 2020,
+#                               file_dir = file_dir)
+# head(karnal)
+# 
+# # Annual total = sum of daily means
+# sum(karnal$rain, na.rm = TRUE)
+# 
+# # State temperature with a publication-quality plot.
+# # Goa is smaller than a 1.0 degree temperature cell, so touches = TRUE
+# # captures the overlapping cells.
+# get_district_series("tmax", "Goa",
+#                     start = 2020, end = 2020,
+#                     level = "state",
+#                     file_dir = file_dir,
+#                     touches = TRUE,
+#                     plot = TRUE)
+# 
+# # Real-time district series — recent provisional data
+# get_district_series("rain", "North Tripura",
+#                     start = "2026-06-01", end = "2026-06-25",
+#                     file_dir = file_dir,
+#                     realtime = TRUE, touches = TRUE)
 
 ## ----extraction---------------------------------------------------------------
 # # Crop to a bounding box
@@ -128,7 +168,6 @@ knitr::opts_chunk$set(
 #   rain2020, level = "state", name = "Goa",
 #   file_dir = file_dir
 # )
-# 
 # print(goa_rain_idx)
 # 
 # # Multi-year indices for trend analysis
@@ -161,7 +200,6 @@ knitr::opts_chunk$set(
 #   level = "state", name = "Goa",
 #   file_dir = file_dir
 # )
-# 
 # print(goa_temp_idx)
 
 ## ----trend--------------------------------------------------------------------
@@ -188,7 +226,6 @@ knitr::opts_chunk$set(
 #   rain_10yr, level = "state", name = "Goa",
 #   file_dir = file_dir
 # )
-# 
 # trend_goa <- trend_analysis(goa_idx_10yr,
 #                             index_col = "total",
 #                             name      = "Goa",
